@@ -1,0 +1,20 @@
+Package: com.iosdump.ysxj
+Name: 隐私相机
+Description: 摄隐 - 隐私相机/锁屏静默录像插件。
+ * 支持音量键开始/停止录像（触发方式、时长可自定义）
+ * 支持录像中切换前后摄像头
+ * 内置多场景振动反馈，可保存到系统相册或指定文件夹
+ * 支持系统url深链接：
+ * 总开关：prefs:root=camera_toggle 
+ * 拍照：prefs:root=camera_photo
+ * 录像：prefs:root=camera_video
+ * 切摄像头：prefs:root=camera_switch
+Maintainer: iosdump
+Author: iosdump
+Section: iosdump-Tweaks
+Depends: mobilesubstrate, preferenceloader
+Conflicts: com.axs.yincamera
+Replaces: com.axs.yincamera
+Icon: file:///var/jb/Library/PreferenceBundles/AxsYinCameraPrefs.bundle/icon@2x.png
+Architecture: iphoneos-arm64
+Version: 5.2.0-16

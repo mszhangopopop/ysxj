@@ -1,0 +1,17 @@
+#!/bin/sh
+restart_camera_daemons() {
+    LAUNCHCTL="$(command -v launchctl 2>/dev/null)"
+    if [ -z "$LAUNCHCTL" ] && command -v rootfs >/dev/null 2>&1; then
+        LAUNCHCTL="$(rootfs /bin/launchctl 2>/dev/null)"
+    fi
+    [ -n "$LAUNCHCTL" ] && [ -x "$LAUNCHCTL" ] || LAUNCHCTL=/bin/launchctl
+    for service in com.apple.mediaserverd com.apple.cameracaptured; do
+        if ! "$LAUNCHCTL" kickstart -kp "system/$service" >/dev/null 2>&1; then
+            killall "${service##*.}" >/dev/null 2>&1 || true
+        fi
+    done
+}
+case "$1" in
+    remove|purge) restart_camera_daemons ;;
+esac
+exit 0
